@@ -1,0 +1,11 @@
+# Quarto build output
+_site/
+# Quarto caches
+.quarto/
+# R stuff
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+# OS
+.DS_Store
