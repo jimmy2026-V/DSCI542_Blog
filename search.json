@@ -1,0 +1,100 @@
+[
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this blog"
+  },
+  {
+    "objectID": "posts/welcome/index.html",
+    "href": "posts/welcome/index.html",
+    "title": "Welcome To My Blog",
+    "section": "",
+    "text": "This is the first post in a Quarto blog. Welcome!\n\nSince this post doesn’t specify an explicit image, the first image in the post will be used in the listing page of posts."
+  },
+  {
+    "objectID": "posts/predicting-mbti-from-digital-behavior.html",
+    "href": "posts/predicting-mbti-from-digital-behavior.html",
+    "title": "Can Machine Learning Predict Your MBTI From Digital Behavior?",
+    "section": "",
+    "text": "If you’ve ever taken the MBTI (Myers–Briggs Type Indicator), you’ve probably seen how quickly people use it to describe themselves: “I’m an INTJ,” “I’m an ENFP,” and so on. It feels personal — and sometimes surprisingly accurate. But here’s a data science question that sounds fun and slightly unsettling: could a machine learning model guess your MBTI from your digital behavior?\nIn this post, I explain what that would mean in practice, what kind of data a model would use, how we would check if it works, and why ethical boundaries matter."
+  },
+  {
+    "objectID": "posts/predicting-mbti-from-digital-behavior.html#introduction",
+    "href": "posts/predicting-mbti-from-digital-behavior.html#introduction",
+    "title": "Can Machine Learning Predict Your MBTI From Digital Behavior?",
+    "section": "",
+    "text": "If you’ve ever taken the MBTI (Myers–Briggs Type Indicator), you’ve probably seen how quickly people use it to describe themselves: “I’m an INTJ,” “I’m an ENFP,” and so on. It feels personal — and sometimes surprisingly accurate. But here’s a data science question that sounds fun and slightly unsettling: could a machine learning model guess your MBTI from your digital behavior?\nIn this post, I explain what that would mean in practice, what kind of data a model would use, how we would check if it works, and why ethical boundaries matter."
+  },
+  {
+    "objectID": "posts/predicting-mbti-from-digital-behavior.html#what-prediction-means-and-doesnt-mean",
+    "href": "posts/predicting-mbti-from-digital-behavior.html#what-prediction-means-and-doesnt-mean",
+    "title": "Can Machine Learning Predict Your MBTI From Digital Behavior?",
+    "section": "What “prediction” means (and doesn’t mean)",
+    "text": "What “prediction” means (and doesn’t mean)\nIn machine learning, prediction means learning patterns from examples — not discovering a hidden truth about someone. A model would be trained on people who self-report their MBTI and consent to share certain online activity data. The goal is to estimate the most likely label (for example, E vs I), usually as a probability.\nMBTI can be represented as either: - 16 classes (one of 16 types), or - 4 separate letter predictions (E/I, S/N, T/F, J/P).\nPredicting the four letters is usually more realistic because it’s simpler and less fragile than guessing one of 16 full types."
+  },
+  {
+    "objectID": "posts/predicting-mbti-from-digital-behavior.html#what-counts-as-digital-behavior",
+    "href": "posts/predicting-mbti-from-digital-behavior.html#what-counts-as-digital-behavior",
+    "title": "Can Machine Learning Predict Your MBTI From Digital Behavior?",
+    "section": "What counts as “digital behavior”?",
+    "text": "What counts as “digital behavior”?\n“Digital behavior” is the measurable footprint left by how you use online platforms. In a responsible project, we focus on aggregated summaries, not private details. Examples include:\n\nActivity patterns: how many sessions per week, typical time of day active, how consistent usage is\nCommunication patterns: average message length, how often questions are asked, emoji or punctuation frequency\nInteraction patterns: posting vs reading behavior, typical reply speed\n\nThink of these as clues in the same way “night-time activity” can hint at being a night owl. They are not direct measures of personality, and they can change across platforms and situations."
+  },
+  {
+    "objectID": "posts/predicting-mbti-from-digital-behavior.html#what-the-data-would-look-like",
+    "href": "posts/predicting-mbti-from-digital-behavior.html#what-the-data-would-look-like",
+    "title": "Can Machine Learning Predict Your MBTI From Digital Behavior?",
+    "section": "What the data would look like",
+    "text": "What the data would look like\nA simple dataset would have: - one row per person - a column for their self-reported MBTI (or the four letters) - columns for aggregated digital behavior features over a fixed time window (e.g., 2–4 weeks)\nFor example, in a learning platform setting, features might include active days in week 1, videos watched, quiz attempts, and forum participation. In a social platform setting, features might include posting frequency and broad writing-style measurements (without needing to store sensitive content)."
+  },
+  {
+    "objectID": "posts/predicting-mbti-from-digital-behavior.html#how-we-would-build-and-test-the-model",
+    "href": "posts/predicting-mbti-from-digital-behavior.html#how-we-would-build-and-test-the-model",
+    "title": "Can Machine Learning Predict Your MBTI From Digital Behavior?",
+    "section": "How we would build and test the model",
+    "text": "How we would build and test the model\nThe core process is straightforward:\n\nSplit the data into training and test groups so test users are unseen.\nTrain a model to learn relationships between features and MBTI labels.\nEvaluate performance on the test group.\n\nA key comparison is the baseline. If 60% of users are “I,” then always predicting “I” would be 60% accurate. A useful model should beat that baseline by a meaningful amount.\nTo avoid misleading results, we should also split by person (not by message), so the model doesn’t “cheat” by seeing the same person’s writing in both training and testing."
+  },
+  {
+    "objectID": "posts/predicting-mbti-from-digital-behavior.html#how-we-would-measure-works",
+    "href": "posts/predicting-mbti-from-digital-behavior.html#how-we-would-measure-works",
+    "title": "Can Machine Learning Predict Your MBTI From Digital Behavior?",
+    "section": "How we would measure “works”",
+    "text": "How we would measure “works”\nFor each MBTI letter (like E vs I), we can evaluate: - Accuracy: how often the prediction is correct - F1 score: helpful when one class is more common than the other\nEven if performance looks good, we should ask whether it generalizes beyond the specific platform and group we collected data from."
+  },
+  {
+    "objectID": "posts/predicting-mbti-from-digital-behavior.html#why-this-is-hard",
+    "href": "posts/predicting-mbti-from-digital-behavior.html#why-this-is-hard",
+    "title": "Can Machine Learning Predict Your MBTI From Digital Behavior?",
+    "section": "Why this is hard",
+    "text": "Why this is hard\nThere are important reasons this prediction task may perform poorly:\n\nMBTI labels are noisy: self-reports can change over time and depend on mood or context.\nBehavior is context-dependent: someone may be quiet on a class forum but talkative with friends.\nSampling bias: data from one community may not represent everyone.\n\nSo if a model struggles, that does not automatically mean “people are unpredictable.” It may simply mean the labels and the data don’t line up reliably."
+  },
+  {
+    "objectID": "posts/predicting-mbti-from-digital-behavior.html#ethics-if-we-can-predict-it-should-we",
+    "href": "posts/predicting-mbti-from-digital-behavior.html#ethics-if-we-can-predict-it-should-we",
+    "title": "Can Machine Learning Predict Your MBTI From Digital Behavior?",
+    "section": "Ethics: if we can predict it, should we?",
+    "text": "Ethics: if we can predict it, should we?\nThis is the most important part. Inferring personality-like labels from behavior raises concerns about:\n\nPrivacy: people may not want these inferences made without clear permission.\nStereotyping: labels can encourage unfair assumptions.\nHigh-stakes misuse: using inferred MBTI for hiring or admissions would be inappropriate.\n\nA responsible approach would require opt-in consent, minimal data collection, transparency, and avoiding high-stakes decisions."
+  },
+  {
+    "objectID": "posts/predicting-mbti-from-digital-behavior.html#conclusion",
+    "href": "posts/predicting-mbti-from-digital-behavior.html#conclusion",
+    "title": "Can Machine Learning Predict Your MBTI From Digital Behavior?",
+    "section": "Conclusion",
+    "text": "Conclusion\nCan machine learning predict MBTI from digital behavior? Possibly to a limited extent, depending on the platform and the quality of the labels. But “predictable” does not mean “true,” and accuracy alone is not the goal. The bigger takeaway is that personality prediction can be interesting as a modeling exercise, but it should be communicated carefully and used ethically — if used at all."
+  },
+  {
+    "objectID": "posts/post-with-code/index.html",
+    "href": "posts/post-with-code/index.html",
+    "title": "Post With Code",
+    "section": "",
+    "text": "This is a post with executable code."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "myblog",
+    "section": "",
+    "text": "Can Machine Learning Predict Your MBTI From Digital Behavior?\n\n\n\nData Science\n\nMachine Learning\n\nPersonality\n\nEthics\n\n\n\nA plain-language look at whether MBTI can be predicted from online behavior, what ‘prediction’ really means, and why ethical limits matter.\n\n\n\n\n\nJan 17, 2026\n\n\nJINGBO WANG\n\n\n\n\n\n\n\n\n\n\n\n\nPost With Code\n\n\n\nnews\n\ncode\n\nanalysis\n\n\n\n\n\n\n\n\n\nJan 17, 2026\n\n\nHarlow Malloc\n\n\n\n\n\n\n\n\n\n\n\n\nWelcome To My Blog\n\n\n\nnews\n\n\n\n\n\n\n\n\n\nJan 14, 2026\n\n\nTristan O’Malley\n\n\n\n\n\nNo matching items"
+  }
+]
